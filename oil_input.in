@@ -1,0 +1,79 @@
+# ============================================================
+# oil_composer — input file
+# ============================================================
+
+[system]
+# Target oil density — specify ONE of:
+#   density = 0.850      # g/cm³  (direct)
+#   api     = 35.0       # °API   (converted automatically)
+api = 35.0
+
+# Total number of molecules in the oil box
+# The script will compute how many of each species to reach
+# the target density within the box dimensions.
+nmol_total = 2000
+
+# Box dimensions in Angstroms.
+# If provided together with nmol_total, the script checks that
+# the density is consistent and warns if they conflict.
+# If omitted, box dimensions are computed from nmol_total + density.
+# Lx = 80.0
+# Ly = 80.0
+# Lz = 80.0
+
+[force_field]
+# Force field for structure files:
+#   gaff   → uses mol2 files  (GAFF/GAFF2)
+#   charmm → uses str  files  (CGenFF/CHARMM36)
+#   both   → generates entries for both (two separate .inp files)
+type    = gaff
+mol2_dir = /home/ycelaschi/simulations/preparation
+str_dir  = /home/ycelaschi/simulations/preparation/cgenff
+
+[molecules]
+# Define composition as mass fraction (% wt) OR fixed count.
+# All lines: MoleculeName = value
+# Append  '%'  for mass fraction  (e.g.  Decano = 15.5%)
+# No unit = fixed number of molecules (e.g.  Benzeno = 50)
+#
+# Mass fractions will be normalized to 100% automatically.
+# You can mix both modes: fixed-count molecules are placed first,
+# the remaining mass is distributed among fractional species.
+#
+# Available molecules: run  python3 oil_composer.py --list-molecules
+#
+Propano              = 2.0%
+Butano               = 3.0%
+Isobutano            = 1.5%
+Pentano              = 4.0%
+Hexano               = 5.0%
+Heptano              = 6.0%
+Octano               = 7.0%
+Nonano               = 5.0%
+Decano               = 8.0%
+Undecano             = 5.0%
+Dodecano             = 5.0%
+Tridecano            = 4.0%
+Tetradecano          = 3.0%
+Hexadecano           = 3.0%
+Eicosano             = 4.0%
+CicloHexano          = 3.0%
+CicloHeptano         = 2.0%
+Benzeno              = 2.0%
+Tolueno              = 3.0%
+Naftaleno            = 4.0%
+Pireno               = 2.5%
+Benzopireno          = 50    # fixed: always 50 molecules
+
+[output]
+# Output directory
+out_dir      = .
+
+# Base name for output files
+name         = oil_box
+
+# Tolerance for Packmol (Angstroms)
+packmol_tolerance = 2.0
+
+# Margin from box walls in Packmol (Angstroms)
+packmol_margin    = 2.0
