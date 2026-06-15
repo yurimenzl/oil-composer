@@ -11,7 +11,7 @@ Tools to build realistic crude oil simulation boxes at a target density (or API 
 | File | Description |
 |---|---|
 | `oil_composer.py` | Oil box composition calculator |
-| `oil_box_example.ini` | Example input file for `oil_composer.py` |
+| `oil_input.in` | Example input file for `oil_composer.py` |
 | `str_to_frcmod.py` | CGenFF `.str` → AMBER `.frcmod` converter (ParmEd 4.3.0) |
 
 ---
